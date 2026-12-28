@@ -50,8 +50,15 @@ void main() {
         _Canvas('iphone69', Size(1320, 2868), Size(402, 874), 3),
         _Canvas('ipad13', Size(2064, 2752), Size(1032, 1376), 2),
       ],
-      // Google Play tablet sets, 7" and 10", portrait.
+      // Google Play phone (9:16) plus 7" and 10" tablets, portrait.
       if (only != 'apple') ...const <_Canvas>[
+        _Canvas(
+          'playPhone',
+          Size(1080, 1920),
+          Size(390, 844),
+          3,
+          playFolder: 'phoneScreenshots',
+        ),
         _Canvas(
           'play7',
           Size(1200, 1920),
@@ -74,7 +81,7 @@ void main() {
       final List<_Shot> shots = <_Shot>[
         _Shot(
           '01_menu',
-          s.es ? 'Otra ronda' : 'One more round',
+          s.es ? 'Uno más y lo dejo' : 'One more drop',
           s.es ? 'Título, racha y logros.' : 'A title, a streak, and goals.',
           (WidgetTester tester) async {
             await _boot(tester);
@@ -142,6 +149,7 @@ void main() {
               : 'Goals for today and for the week.',
           (WidgetTester tester) async {
             await _boot(tester);
+            await tester.ensureVisible(find.text(s.missions));
             await tester.tap(find.text(s.missions));
             await tester.pumpAndSettle();
           },
@@ -159,6 +167,9 @@ void main() {
           );
           expect(find.text(s.store), findsNothing);
           expect(find.text(s.doubleCoins), findsNothing);
+          if (shot.file == '06_missions') {
+            expect(find.text(s.missionsSubtitle), findsOneWidget);
+          }
           await _saveFrame(
             tester,
             size: canvas.size,
@@ -174,7 +185,7 @@ void main() {
         }
       }
     }
-  }, timeout: const Timeout(Duration(minutes: 6)));
+  }, timeout: const Timeout(Duration(minutes: 10)));
 }
 
 PlayerSave _showcaseSave() {

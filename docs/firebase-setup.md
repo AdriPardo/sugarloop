@@ -51,14 +51,14 @@ difficulty step, mistakes, mode, level), `combo_reached`,
 `analytics_allowed`, plus Firebase's automatic `first_open` and
 `session_start`. No name, email, or advertising identifier. The iOS build links
 `FirebaseAnalyticsCore` (`FIREBASE_ANALYTICS_WITHOUT_ADID=true` in the
-Fastfile), and Android removes the `AD_ID` permission.
+Fastfile). AdMob still uses the advertising id; analytics does not collect it.
 
 ## Android native file
 
-`android/app/google-services.json` is not in the repository. The Android app
-in project `sugarloop-75a6f` is already named in `lib/core/firebase_config.dart`,
-and the game calls `Firebase.initializeApp` with those options, so a release
-build does not need the file.
+`android/app/google-services.json` is not in the repository. Fill
+`lib/core/firebase_config.dart` from that file after the Firebase project
+exists. Until those keys are filled, the game does not start Firebase. A
+release build does not need the native file once the Dart options are set.
 
 The Google services Gradle plugin is applied only when
 `android/app/google-services.json` is present. To use that file in CI, set

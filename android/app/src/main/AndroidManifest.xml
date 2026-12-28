@@ -1,5 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <!-- Ads, Firebase, leagues and purchases need the network in release. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- AdMob needs the advertising id (AD_ID); the SDK adds the permission.
          Analytics still does not collect it (see the meta-data below). -->
     <!-- Reminders and league news. Asked in the game, never at install. -->

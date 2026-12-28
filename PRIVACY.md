@@ -1,12 +1,16 @@
 # Privacy Policy — SUGARLOOP
 
-Last updated: 2 December 2026.
+Last updated: 28 December 2026.
 
-SUGARLOOP (bundle id `com.sugarloopapp.game`) is an offline game. This page is the privacy policy for the first App Store release. Host it at a public URL and paste that URL into App Store Connect.
+SUGARLOOP (bundle id `com.sugarloopapp.game`) can be played offline. This page is the privacy policy for the store release. Host it at a public URL and paste that URL into App Store Connect and Google Play. The current, complete policy is `docs/privacy/index.html`.
 
 ## Data we collect
 
-We do not collect personal data. The game does not ask for an account. The game shows ads from Google AdMob (see Ads below). Apart from ads, it does not send gameplay, device identifiers, or contact details to us or to anyone else without your consent. The current, complete policy is docs/privacy/index.html.
+The game is free and shows ads from Google AdMob. Apart from ads, no data leaves the device without your consent.
+
+Leagues and rankings are optional. If you join, the game creates a Firebase account and sends a user id, a public name, and each round's stats. You can sign in with Google or Apple to keep a cloud copy of progress. Firebase Auth then stores that account's email.
+
+Anonymous stats are optional. If you allow them, the game sends usage data to Google Analytics for Firebase.
 
 ## Data stored on your device
 
@@ -18,7 +22,7 @@ SUGARLOOP shows Google AdMob ads: rewarded videos you choose to watch (one more 
 
 ## Network
 
-You can play with no network connection; then no ads are shown.
+You can play with no network connection; then no ads are shown, and rounds played offline do not count for the rankings.
 
 ## Notifications
 
@@ -28,9 +32,13 @@ The game asks whether you want reminders (streak, league close, new missions, le
 
 You can buy coins, bundles and "Remove ads". The App Store or Google Play handles the payment; we never see your card, name or email. The store tells the game only which product you bought and a transaction id, kept in your save so a purchase is never granted twice. If you allowed anonymous stats, the product you bought is sent too.
 
+## Account deletion
+
+In the game: Settings → Account → Delete my online data. Without the game, use the deletion page next to this policy.
+
 ## Children
 
-The game does not knowingly collect data from anyone, including children.
+The game is not directed at children under 13 and does not knowingly collect data from them. Ads are limited to content suitable for general audiences.
 
 ## Changes
 
@@ -38,4 +46,4 @@ This policy is updated before any version that changes what data is shared ships
 
 ## Contact
 
-Use the support link on the App Store product page.
+Use the support link on the App Store or Google Play product page.

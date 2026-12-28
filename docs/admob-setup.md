@@ -1,32 +1,43 @@
 # Anuncios con AdMob: qué hay que crear
 
-Los IDs reales de AdMob ya están configurados (cuenta
-`ca-app-pub-1413290666024098`). En las builds de **release** el juego carga
-esos bloques. En **debug** y **profile** sigue usando los IDs de prueba de
-Google, para que el desarrollo no sirva anuncios reales.
+Hasta que existan las apps de Sugarloop en AdMob, el repositorio usa los
+**IDs de prueba de Google**:
 
-Las apps de AdMob **aún no están vinculadas** a las fichas de las tiendas.
-Cuando SUGARLOOP esté publicado, vincúlalas en AdMob para que termine la revisión
-de AdMob. Antes de probar una build de release en un dispositivo, regístralo
-como dispositivo de prueba (AdMob → Configuración → Dispositivos de prueba).
+- App iOS (`GADApplicationIdentifier` en `ios/Runner/Info.plist`):
+  `ca-app-pub-3940256099942544~1458002511`
+- App Android (`APPLICATION_ID` en `AndroidManifest.xml`):
+  `ca-app-pub-3940256099942544~3347511713`
+- Bloques de prueba en `lib/core/ad_config.dart`.
 
-Queda por hacer lo de abajo antes de publicar con anuncios de verdad: vincular
-las apps, mensajes de privacidad, `app-ads.txt` y las etiquetas de las tiendas.
+En **debug** y **profile** el juego siempre carga esos bloques de prueba.
+En **release**, si los bloques de producción de esa plataforma siguen vacíos,
+`AdConfig.ready` es falso y el juego **no muestra anuncios** (nunca anuncios
+de prueba en una build de tienda).
+
+No copies IDs de otra app. Crea las dos apps de Sugarloop en AdMob y pega
+aquí solo los IDs que te dé la consola.
+
+La cuenta de AdMob del desarrollador ya publica esta línea en
+`docs/app-ads.txt`:
+
+```text
+google.com, pub-1413290666024098, DIRECT, f08c47fec0942fa0
+```
+
+Esa línea identifica al editor, no a una app concreta. Súbela a la raíz del
+sitio de desarrollador de las fichas.
 
 ## Qué hace el juego
 
-- **Vídeo con recompensa, "¿Una vida más?"**: al perder en modo infinito, si hay
-  un vídeo cargado, sale una oferta con cuenta atrás de 6 s. Si el jugador mira
-  el vídeo entero, sigue con 1 vida tras un 3-2-1. Una vez por ronda. No sale en
-  el reto diario (para que el ranking diario sea justo) ni en el tutorial.
-- **Vídeo con recompensa, "Doblar monedas"**: en la pantalla de resultados, una
-  vez por ronda.
-- **Intersticial** al salir de resultados (Otra vez o Menú), como mucho uno
-  cada 3 rondas y cada 3 minutos, nunca en las 5 primeras partidas de un jugador
-  nuevo, nunca al abrir la app y nunca justo después de que haya visto un vídeo
-  con recompensa. Ajustable en `AdPolicy.store` (`lib/services/ad_policy.dart`).
-- **Quitar anuncios** (compra del otro PR) apaga los intersticiales. Los vídeos
-  con recompensa siguen, porque los elige el jugador.
+- **Vídeo con recompensa, "¿Una vida más?"**: al perder, si hay un vídeo
+  cargado, sale una oferta. Si el jugador mira el vídeo entero, sigue con
+  1 vida. Una vez por ronda. No sale en el reto diario ni en el tutorial.
+- **Vídeo con recompensa, "Doblar monedas"**: en la pantalla de resultados,
+  una vez por ronda.
+- **Intersticial** al salir de resultados, con los límites de
+  `AdPolicy.store` (`lib/services/ad_policy.dart`).
+- **Quitar anuncios** apaga los intersticiales. Los vídeos con recompensa
+  siguen, porque los elige el jugador.
 - Sin red o sin vídeo cargado no aparece ningún botón de anuncio.
 - La música se silencia mientras hay un anuncio en pantalla.
 
@@ -45,25 +56,23 @@ exige poder cambiar el consentimiento (EEE).
 
 ## 1. Cuenta y apps en AdMob
 
-La cuenta y las dos apps (iOS y Android), con sus bloques intersticial y de
-recompensa, ya están creadas. IDs en el código:
+Pendiente, en la cuenta de AdMob:
 
-- App iOS (`GADApplicationIdentifier` en `ios/Runner/Info.plist`):
-  `ca-app-pub-1413290666024098~8478918836`
-- App Android (`APPLICATION_ID` en `AndroidManifest.xml`):
-  `ca-app-pub-1413290666024098~5321051267`
-- Bloques (solo en release), en `lib/core/ad_config.dart`:
-  intersticial iOS `…/3226592159`, recompensa iOS `…/4419420174`,
-  intersticial Android `…/1701757490`, recompensa Android `…/2550758558`.
-
-Pendiente:
-
-1. Completar los datos de pago y fiscales en AdMob (sin eso no cobras).
-2. **Vincular cada app a su ficha** de App Store / Play cuando estén
+1. Crear la app **iOS** con bundle id `com.sugarloopapp.game`. Copiar el
+   identificador de aplicación (`ca-app-pub-…~…`) en
+   `ios/Runner/Info.plist` → `GADApplicationIdentifier`.
+2. Crear la app **Android** con package `com.sugarloopapp.game`. Copiar el
+   identificador en `AndroidManifest.xml` →
+   `com.google.android.gms.ads.APPLICATION_ID`.
+3. Crear un bloque intersticial y uno de recompensa en cada app. Pegar los
+   cuatro IDs en `lib/core/ad_config.dart` (`_iosInterstitial`,
+   `_iosRewarded`, `_androidInterstitial`, `_androidRewarded`).
+4. Completar los datos de pago y fiscales en AdMob (sin eso no cobras).
+5. **Vincular cada app a su ficha** de App Store / Play cuando estén
    publicadas, para que termine la revisión de AdMob.
-3. (Opcional) **Vincular a Firebase** el proyecto `sugarloop-75a6f`, para ver
-   ingresos junto a la analítica.
-4. Antes de probar una release en un dispositivo, añádelo en
+6. (Opcional) Vincular AdMob al proyecto de Firebase de Sugarloop, cuando
+   exista, para ver ingresos junto a la analítica.
+7. Antes de probar una release en un dispositivo, añádelo en
    AdMob → Configuración → **Dispositivos de prueba**. No pulses tus propios
    anuncios en un móvil que no esté registrado.
 
@@ -78,9 +87,12 @@ Pendiente:
 
 ## 4. app-ads.txt
 
-AdMob te da una línea tipo
-`google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`. Súbela como
-`https://adripardo.github.io/app-ads.txt` (AdMob lo busca en la raíz del dominio de la web de desarrollador; ver la lista de pasos)
+AdMob busca `app-ads.txt` en la raíz del dominio de la web de desarrollador
+de las fichas. El archivo del repo es `docs/app-ads.txt`. Cuando GitHub Pages
+publique `docs/` en `https://adripardo.github.io/sugarloop/`, debe quedar en
+`https://adripardo.github.io/sugarloop/app-ads.txt`. Si la web de
+desarrollador es otro dominio, copia el mismo archivo a la raíz de ese
+dominio.
 
 ## 5. App Store Connect
 
@@ -91,6 +103,8 @@ AdMob te da una línea tipo
   y los datos de publicidad.
 - Clasificación por edades: indica que la app contiene anuncios.
 - El texto del aviso ATT está en `NSUserTrackingUsageDescription` (Info.plist).
+- `SKAdNetworkItems` incluye el identificador de Google y los compradores
+  que publica AdMob.
 
 ## 6. Google Play Console
 
@@ -102,8 +116,9 @@ AdMob te da una línea tipo
 
 ## 7. Comprobar antes de publicar
 
-- En una build de **release**, `AdConfig.usingTestUnits` es false en las dos
-  plataformas (en debug y profile sigue en true, a propósito).
+- En una build de **release** con los IDs reales, `AdConfig.usingTestUnits`
+  es false en las dos plataformas (en debug y profile sigue en true, a
+  propósito). Sin IDs reales, la release no muestra anuncios.
 - En TestFlight / prueba interna: perder una partida debe ofrecer "¿Una vida
   más?" y, al cabo de unas rondas, salir un intersticial al pulsar "Otra vez".
   Usa un dispositivo de prueba mientras AdMob no haya terminado de revisar las

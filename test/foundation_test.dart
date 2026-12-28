@@ -7,7 +7,7 @@ import 'package:sugarloop/rules/round_config.dart';
 void main() {
   test('product identity matches the specification', () {
     expect(ProductInfo.name, 'SUGARLOOP');
-    expect(ProductInfo.tagline, 'A simple game. One more round.');
+    expect(ProductInfo.tagline, 'Merge the sweets. One more drop.');
     expect(ProductInfo.saveVersion, 4);
     expect(ProductInfo.companyName, 'Sugarloop');
     expect(ProductInfo.applicationId, 'com.sugarloopapp.game');
