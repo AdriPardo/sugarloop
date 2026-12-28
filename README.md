@@ -16,7 +16,7 @@ It shares the style and the product decisions of Tangle: difficulties arrive one
 
 ## Before release
 
-Ids: bundle/application id `com.sugarloopapp.game`; product ids `com.sugarloopapp.game.<id>` (see `lib/services/catalog.dart`). Firebase keys in `lib/core/firebase_config.dart` are empty, so online and analytics stay off until a Firebase project exists. Ads use Google test ids until real units go in `lib/core/ad_config.dart` and the app ids in `Info.plist` / `AndroidManifest.xml`. The setup guides in `docs/` still apply step by step. The privacy/support URLs in `fastlane/metadata` and `docs/` must point to a site you host.
+Ids: bundle/application id `com.sugarloopapp.game`; product ids `com.sugarloopapp.game.<id>` (see `lib/services/catalog.dart`). Firebase keys in `lib/core/firebase_config.dart` name project `sugarloop-game`. Ads use the Sugarloop AdMob units in release, and Google test ids in debug and profile. Privacy, support and delete-account pages live at `https://sugarloop-game.pages.dev`.
 
 The version is `1.0.0` (`1.0.0+1` in `pubspec.yaml`).
 
@@ -38,7 +38,7 @@ flutter doctor
 flutter pub get
 ```
 
-Flame resolves from pub. The lockfile pins Flame **1.38.2**. `material_ui` is the Material library the Flutter 3.50 template uses. `package:flutter/material.dart` is deprecated in that SDK. `flutter_lints` is a dev dependency so `flutter analyze` has a rule set. `path_provider` locates the save file. `audioplayers` plays the original tones in `assets/audio`. `flutter_launcher_icons` is a dev dependency that writes the iOS and Android icons from `assets/branding/app_icon.png`. There is no ads, IAP, or Firebase package.
+Flame resolves from pub. The lockfile pins Flame **1.38.2**. `material_ui` is the Material library the Flutter 3.50 template uses. `package:flutter/material.dart` is deprecated in that SDK. `flutter_lints` is a dev dependency so `flutter analyze` has a rule set. `path_provider` locates the save file. `audioplayers` plays the original tones in `assets/audio`. `flutter_launcher_icons` is a dev dependency that writes the iOS and Android icons from `assets/branding/app_icon.png`. Ads use `google_mobile_ads` and App Tracking Transparency. Purchases use `in_app_purchase`. Online leagues, analytics, sign-in and push use Firebase, and stay off until `lib/core/firebase_config.dart` has keys.
 
 ## Run
 

@@ -4,7 +4,10 @@ El juego ya trae el código. Hasta que hagas estos pasos, la pantalla
 «Ligas y ranking» muestra «Los rankings necesitan conexión» y Ajustes no
 ofrece iniciar sesión. Nada se rompe: se sigue jugando igual.
 
-Proyecto: `sugarloop-75a6f` (el mismo de la analítica).
+Proyecto: `sugarloop-game` (el mismo de la analítica). Las claves de las
+apps iOS y Android ya están en `lib/core/firebase_config.dart`. El inicio
+de sesión con Google o Apple sigue apagado hasta que existan los client ids
+y `appleSignInReady`.
 
 ## Qué hay
 
@@ -76,35 +79,34 @@ jugadores entra en la capa gratuita, pero pon una alerta:
 
 ## 3. Authentication
 
-Hecho en Firebase (`sugarloop-75a6f`):
+Pendiente en Firebase, cuando exista el proyecto:
 
-- Anónimo, Google y Apple están habilitados.
-- Las huellas SHA de la clave de subida ya están en la app Android.
-- Los IDs de cliente de Google están en `lib/core/firebase_config.dart`. El
-  esquema de URL y `GIDClientID` están en `ios/Runner/Info.plist`. No hace
+- Activar Anónimo, Google y Apple.
+- Pegar las huellas SHA de la clave de subida y de la **clave de firma de
+  Google Play** (Play Console → **Probar y publicar → Integridad de la app →
+  Firma de apps**). Sin las de Play, Google en un build de Play puede fallar.
+- Copiar los IDs de cliente de Google a `lib/core/firebase_config.dart`. El
+  esquema de URL y `GIDClientID` van en `ios/Runner/Info.plist`. No hace
   falta commitear `GoogleService-Info.plist`.
 - En iOS, Google solo aparece junto a Apple (norma 4.8 de la App Store).
-
-Pendiente:
-
-- Huellas SHA de la **clave de firma de Google Play** (Play Console →
-  **Probar y publicar → Integridad de la app → Firma de apps**), no las de
-  la clave de subida. Sin ellas, Google en un build de Play puede fallar.
+- Poner `appleSignInReady` y `appleSignInAndroidReady` a `true` en
+  `lib/core/firebase_config.dart` cuando el proveedor de Apple esté listo.
 
 ## 4. Sign in with Apple
 
-Hecho en las dos plataformas.
+El código ya está; falta configurarlo en Apple y Firebase.
 
 - iOS: el target Runner lleva `com.apple.developer.applesignin` = `Default`.
   El inicio de sesión nativo pide el token de Apple con un nonce y se lo
   entrega a Firebase como `OAuthProvider('apple.com').credential` con
-  `idToken` y `rawNonce`. El proveedor de Firebase usa el Services ID
-  `com.sugarloopapp.game.signin` y acepta ese token porque incluye el bundle id
+  `idToken` y `rawNonce`. El proveedor de Firebase debe usar el Services ID
+  `com.sugarloopapp.game.signin` y aceptar ese token porque incluye el bundle id
   `com.sugarloopapp.game`.
-- Android: el mismo Services ID, el equipo `2Q5F3SY9XM` y la clave ya están
-  en el proveedor de Firebase. La app no usa el flujo nativo de Apple. Llama
-  a `linkWithProvider` / `signInWithProvider` con `AppleAuthProvider`, y
-  Firebase abre su página web. `appleSignInAndroidReady` es `true`.
+- Android: el mismo Services ID, el equipo `2Q5F3SY9XM` y la clave de Apple
+  van en el proveedor de Firebase. La app no usa el flujo nativo de Apple.
+  Llama a `linkWithProvider` / `signInWithProvider` con `AppleAuthProvider`,
+  y Firebase abre su página web. `appleSignInAndroidReady` sigue en `false`
+  hasta que eso esté hecho.
 - El lane de TestFlight activa la capability en el App ID si falta. Si el
   perfil `SUGARLOOP App Store` está invalidado o no trae el entitlement, lo
   regenera con el certificado de distribución que ya existe. No crea ni
@@ -144,7 +146,7 @@ Desde un ordenador con Node 22:
 cd backend
 npm --prefix functions ci
 npx firebase-tools login
-npx firebase-tools deploy --only functions,firestore --project sugarloop-75a6f
+npx firebase-tools deploy --only functions,firestore --project sugarloop-game
 ```
 
 La primera vez tarda unos minutos y puede pedir que actives APIs (Cloud

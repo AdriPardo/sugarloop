@@ -15,18 +15,15 @@ las apps, mensajes de privacidad, `app-ads.txt` y las etiquetas de las tiendas.
 
 ## Qué hace el juego
 
-- **Vídeo con recompensa, "¿Una vida más?"**: al perder en modo infinito, si hay
-  un vídeo cargado, sale una oferta con cuenta atrás de 6 s. Si el jugador mira
-  el vídeo entero, sigue con 1 vida tras un 3-2-1. Una vez por ronda. No sale en
-  el reto diario (para que el ranking diario sea justo) ni en el tutorial.
-- **Vídeo con recompensa, "Doblar monedas"**: en la pantalla de resultados, una
-  vez por ronda.
-- **Intersticial** al salir de resultados (Otra vez o Menú), como mucho uno
-  cada 3 rondas y cada 3 minutos, nunca en las 5 primeras partidas de un jugador
-  nuevo, nunca al abrir la app y nunca justo después de que haya visto un vídeo
-  con recompensa. Ajustable en `AdPolicy.store` (`lib/services/ad_policy.dart`).
-- **Quitar anuncios** (compra del otro PR) apaga los intersticiales. Los vídeos
-  con recompensa siguen, porque los elige el jugador.
+- **Vídeo con recompensa, "¿Una vida más?"**: al perder, si hay un vídeo
+  cargado, sale una oferta. Si el jugador mira el vídeo entero, sigue con
+  1 vida. Una vez por ronda. No sale en el reto diario ni en el tutorial.
+- **Vídeo con recompensa, "Doblar monedas"**: en la pantalla de resultados,
+  una vez por ronda.
+- **Intersticial** al salir de resultados, con los límites de
+  `AdPolicy.store` (`lib/services/ad_policy.dart`).
+- **Quitar anuncios** apaga los intersticiales. Los vídeos con recompensa
+  siguen, porque los elige el jugador.
 - Sin red o sin vídeo cargado no aparece ningún botón de anuncio.
 - La música se silencia mientras hay un anuncio en pantalla.
 
@@ -49,19 +46,25 @@ La cuenta y las dos apps (iOS y Android), con sus bloques intersticial y de
 recompensa, ya están creadas. IDs en el código:
 
 - App iOS (`GADApplicationIdentifier` en `ios/Runner/Info.plist`):
-  `ca-app-pub-1413290666024098~8478918836`
+  `ca-app-pub-1413290666024098~9962513557`
 - App Android (`APPLICATION_ID` en `AndroidManifest.xml`):
-  `ca-app-pub-1413290666024098~5321051267`
+  `ca-app-pub-1413290666024098~5306129427`
 - Bloques (solo en release), en `lib/core/ad_config.dart`:
-  intersticial iOS `…/3226592159`, recompensa iOS `…/4419420174`,
-  intersticial Android `…/1701757490`, recompensa Android `…/2550758558`.
+  intersticial iOS `sugarloop_ios_interstitial`
+  `ca-app-pub-1413290666024098/1233976293`,
+  recompensa iOS `sugarloop_ios_rewarded`
+  `ca-app-pub-1413290666024098/2550927397`,
+  intersticial Android `sugarloop_android_interstitial`
+  `ca-app-pub-1413290666024098/5859140686`,
+  recompensa Android `sugarloop_android_rewarded`
+  `ca-app-pub-1413290666024098/8924764052`.
 
 Pendiente:
 
 1. Completar los datos de pago y fiscales en AdMob (sin eso no cobras).
 2. **Vincular cada app a su ficha** de App Store / Play cuando estén
    publicadas, para que termine la revisión de AdMob.
-3. (Opcional) **Vincular a Firebase** el proyecto `sugarloop-75a6f`, para ver
+3. (Opcional) **Vincular a Firebase** el proyecto `sugarloop-game`, para ver
    ingresos junto a la analítica.
 4. Antes de probar una release en un dispositivo, añádelo en
    AdMob → Configuración → **Dispositivos de prueba**. No pulses tus propios
@@ -71,16 +74,22 @@ Pendiente:
 
 1. **RGPD (Reglamento europeo)**: crea un mensaje, añade las dos apps, idiomas
    español e inglés, enlace a la política:
-   <https://adripardo.github.io/sugarloop/privacy/> y publícalo.
+   <https://sugarloop-game.pages.dev/privacy/> y publícalo.
 2. **Mensaje de explicación de IDFA (iOS)**: créalo y publícalo. Es la pantalla
    que Google enseña antes del aviso de Apple; mejora el porcentaje de "Permitir".
    Si no lo creas, el juego lanza igualmente el aviso de Apple.
 
 ## 4. app-ads.txt
 
-AdMob te da una línea tipo
-`google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`. Súbela como
-`https://adripardo.github.io/app-ads.txt` (AdMob lo busca en la raíz del dominio de la web de desarrollador; ver la lista de pasos)
+AdMob busca `app-ads.txt` en la raíz del dominio de la web de desarrollador
+de las fichas. El archivo del repo es `docs/app-ads.txt`:
+
+```text
+google.com, pub-1413290666024098, DIRECT, f08c47fec0942fa0
+```
+
+Con Cloudflare Pages en `https://sugarloop-game.pages.dev/`, debe quedar en
+`https://sugarloop-game.pages.dev/app-ads.txt`.
 
 ## 5. App Store Connect
 
@@ -91,6 +100,8 @@ AdMob te da una línea tipo
   y los datos de publicidad.
 - Clasificación por edades: indica que la app contiene anuncios.
 - El texto del aviso ATT está en `NSUserTrackingUsageDescription` (Info.plist).
+- `SKAdNetworkItems` incluye el identificador de Google y los compradores
+  que publica AdMob.
 
 ## 6. Google Play Console
 

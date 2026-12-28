@@ -31,7 +31,7 @@ abstract final class SplashArt {
   static const Duration introDuration = Duration(milliseconds: 2500);
 
   /// Ribbon and dot colors: the five sorting colors, in the order of the
-  /// native splash (red, blue, yellow first).
+  /// native splash sweets (pink, blue, mint).
   static const List<Color> ribbons = SugarColors.sorting;
 
   /// Where the native splash draws its three dots, as offsets from the

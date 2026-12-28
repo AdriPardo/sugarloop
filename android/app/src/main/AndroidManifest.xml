@@ -1,5 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <!-- Ads, Firebase, leagues and purchases need the network in release. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- AdMob needs the advertising id (AD_ID); the SDK adds the permission.
          Analytics still does not collect it (see the meta-data below). -->
     <!-- Reminders and league news. Asked in the game, never at install. -->
@@ -13,10 +15,10 @@
         android:appCategory="game"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
-        <!-- Google test AdMob app id until the Sugarloop AdMob app exists. Unit ids stay on Google's test units in debug/profile. -->
+        <!-- Real AdMob Android app id. Unit ids stay on Google's test units in debug/profile. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-1413290666024098~5306129427" />
         <!-- Analytics stays off until the player says yes in the game. -->
         <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />
         <meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" />

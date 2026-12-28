@@ -1,32 +1,33 @@
 import 'package:firebase_core/firebase_core.dart';
 
-/// Keys of the Firebase project, one app per platform.
+/// Keys of the Firebase project `sugarloop-game`, one app per platform.
 ///
 /// Empty means "not configured": the game does not start Firebase and sends
-/// nothing. Fill each block from the files the Firebase console gives:
+/// nothing. These values identify the app to Firebase. They are not secrets,
+/// and the native config files are not needed because the options are passed
+/// here.
 ///
 /// * iOS, `GoogleService-Info.plist`: `API_KEY`, `GOOGLE_APP_ID`,
-///   `GCM_SENDER_ID`, `PROJECT_ID`.
+///   `GCM_SENDER_ID`, `PROJECT_ID`, `STORAGE_BUCKET`.
 /// * Android, `google-services.json`: `client[0].api_key[0].current_key`,
 ///   `client[0].client_info.mobilesdk_app_id`, `project_info.project_number`,
-///   `project_info.project_id`.
-///
-/// These values identify the app to Firebase. They are not secrets, and the
-/// native config files are not needed because the options are passed here.
+///   `project_info.project_id`, `project_info.storage_bucket`.
 abstract final class FirebaseConfig {
   static const FirebaseKeys ios = FirebaseKeys(
-    apiKey: '',
-    appId: '',
-    messagingSenderId: '',
-    projectId: '',
+    apiKey: 'AIzaSyB0k02cSLfVuWrt2y2SvMsqHA3w-AgTiGc',
+    appId: '1:1043884289192:ios:8d774fafd6efe092a7a69d',
+    messagingSenderId: '1043884289192',
+    projectId: 'sugarloop-game',
+    storageBucket: 'sugarloop-game.firebasestorage.app',
     iosBundleId: 'com.sugarloopapp.game',
   );
 
   static const FirebaseKeys android = FirebaseKeys(
-    apiKey: '',
-    appId: '',
-    messagingSenderId: '',
-    projectId: '',
+    apiKey: 'AIzaSyDJdWLlFq85jS6O7zHXtzNaL0y994-jmA8',
+    appId: '1:1043884289192:android:97e5f5e0c9a45df0a7a69d',
+    messagingSenderId: '1043884289192',
+    projectId: 'sugarloop-game',
+    storageBucket: 'sugarloop-game.firebasestorage.app',
   );
 
   /// Cloud Functions region. Must match `REGION` in backend/functions.
@@ -58,6 +59,7 @@ class FirebaseKeys {
     required this.appId,
     required this.messagingSenderId,
     required this.projectId,
+    this.storageBucket,
     this.iosBundleId,
   });
 
@@ -65,6 +67,7 @@ class FirebaseKeys {
   final String appId;
   final String messagingSenderId;
   final String projectId;
+  final String? storageBucket;
   final String? iosBundleId;
 
   bool get isComplete =>
@@ -80,6 +83,7 @@ class FirebaseKeys {
           appId: appId,
           messagingSenderId: messagingSenderId,
           projectId: projectId,
+          storageBucket: storageBucket,
           iosBundleId: iosBundleId,
         )
       : null;
