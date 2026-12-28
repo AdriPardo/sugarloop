@@ -1,0 +1,282 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'package:sugarloop/core/release_flags.dart';
+import 'package:sugarloop/progression/challenges.dart';
+import 'package:sugarloop/progression/player_save.dart';
+import 'package:sugarloop/services/purchases.dart';
+import 'package:sugarloop/shell/account_card.dart';
+import 'package:sugarloop/shell/store_section.dart';
+import 'package:sugarloop/shell/strings.dart';
+import 'package:sugarloop/shell/sugar_colors.dart';
+import 'package:sugarloop/shell/sugar_page.dart';
+import 'package:sugarloop/shell/sugar_scope.dart';
+import 'package:sugarloop/shell/sugar_widgets.dart';
+
+/// Music, effects, vibration, the tutorial, and a few lifetime numbers.
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final Strings s = Strings.of(context);
+    final services = SugarScope.watch(context);
+    final PlayerSave save =
+        services?.progress.save ?? const PlayerSave.initial();
+    const TextStyle label = TextStyle(
+      color: SugarColors.cream,
+      fontSize: 16,
+      fontWeight: FontWeight.w800,
+    );
+
+    Widget stat(String name, String value) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(
+          children: <Widget>[
+            Expanded(
+              child: Text(
+                name,
+                style: const TextStyle(
+                  color: SugarColors.mist,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            Text(
+              value,
+              style: const TextStyle(
+                color: SugarColors.cream,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return SugarPage(
+      title: s.settings,
+      showCoins: false,
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+        children: <Widget>[
+          SugarCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Row(
+                  children: <Widget>[
+                    const Icon(
+                      Icons.music_note_rounded,
+                      color: SugarColors.sun,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(s.music, style: label),
+                  ],
+                ),
+                Slider(
+                  value: save.musicVolume,
+                  onChanged: services == null
+                      ? null
+                      : (double value) {
+                          services.progress.setMusicVolume(value);
+                          services.audio.setMusicVolume(value);
+                        },
+                ),
+                Row(
+                  children: <Widget>[
+                    const Icon(Icons.volume_up_rounded, color: SugarColors.sun),
+                    const SizedBox(width: 8),
+                    Text(s.effects, style: label),
+                  ],
+                ),
+                Slider(
+                  value: save.effectsVolume,
+                  onChanged: services == null
+                      ? null
+                      : (double value) {
+                          services.progress.setEffectsVolume(value);
+                          services.audio.setEffectsVolume(value);
+                        },
+                ),
+                Row(
+                  children: <Widget>[
+                    const Icon(Icons.vibration_rounded, color: SugarColors.sun),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(s.vibration, style: label)),
+                    Switch(
+                      value: save.hapticsOn,
+                      onChanged: services == null
+                          ? null
+                          : (bool on) {
+                              services.progress.setHaptics(on);
+                              services.haptics.enabled = on;
+                            },
+                    ),
+                  ],
+                ),
+                if (services != null && services.notificationsAvailable)
+                  Row(
+                    children: <Widget>[
+                      const Icon(
+                        Icons.notifications_active_rounded,
+                        color: SugarColors.sun,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(s.notificationsSetting, style: label),
+                      ),
+                      Switch(
+                        value: services.notificationsOn,
+                        onChanged: (bool on) async {
+                          final ScaffoldMessengerState? messenger =
+                              ScaffoldMessenger.maybeOf(context);
+                          final bool allowed = await services.setNotifications(
+                            on,
+                          );
+                          if (on && !allowed) {
+                            messenger?.showSnackBar(
+                              SnackBar(content: Text(s.notificationsBlocked)),
+                            );
+                          }
+                        },
+                      ),
+                    ],
+                  ),
+                if (services != null && services.analyticsAvailable)
+                  Row(
+                    children: <Widget>[
+                      const Icon(
+                        Icons.insights_rounded,
+                        color: SugarColors.sun,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text(s.statsSharing, style: label)),
+                      Switch(
+                        value:
+                            save.analyticsConsent == AnalyticsConsent.granted,
+                        onChanged: (bool on) {
+                          services.setAnalyticsConsent(on);
+                        },
+                      ),
+                    ],
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          SugarCard(
+            onTap: services == null
+                ? null
+                : () {
+                    services.progress.replaceSave(
+                      save.copyWith(hintSeen: false, seenTips: <String>[]),
+                    );
+                    ScaffoldMessenger.maybeOf(
+                      context,
+                    )?.showSnackBar(SnackBar(content: Text(s.tutorialReset)));
+                  },
+            child: Row(
+              children: <Widget>[
+                const Icon(Icons.school_rounded, color: SugarColors.mint),
+                const SizedBox(width: 10),
+                Expanded(child: Text(s.replayTutorial, style: label)),
+                const Icon(
+                  Icons.replay_rounded,
+                  color: SugarColors.mist,
+                  size: 22,
+                ),
+              ],
+            ),
+          ),
+          if (services != null &&
+              services.adPrivacyOptionsRequired) ...<Widget>[
+            const SizedBox(height: 12),
+            SugarCard(
+              onTap: () => services.showAdPrivacyOptions(),
+              child: Row(
+                children: <Widget>[
+                  const Icon(Icons.privacy_tip_rounded, color: SugarColors.sky),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(s.adPrivacy, style: label),
+                        Text(
+                          s.adPrivacyBody,
+                          style: const TextStyle(
+                            color: SugarColors.mist,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    color: SugarColors.mist,
+                    size: 22,
+                  ),
+                ],
+              ),
+            ),
+          ],
+          if (services != null && services.online.available) ...<Widget>[
+            SectionTitle(s.account),
+            AccountCard(services: services),
+          ],
+          SectionTitle(s.stats),
+          SugarCard(
+            child: Column(
+              children: <Widget>[
+                stat(s.gamesPlayed, '${save.totalGames}'),
+                stat(s.bestScore, '${save.bestScore}'),
+                stat(s.bestCombo, '${save.bestCombo}'),
+                stat(
+                  s.challengesDone,
+                  '${save.completedChallenges.where((String id) => challengeById(id) != null).length} / ${challengeCatalog.length}',
+                ),
+              ],
+            ),
+          ),
+          if (services != null &&
+              ReleaseFlags.realMoney &&
+              services.purchases.available) ...<Widget>[
+            const SizedBox(height: 12),
+            if (save.adsRemoved && ReleaseFlags.ads)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(
+                  s.adsRemovedNote,
+                  style: const TextStyle(
+                    color: SugarColors.mint,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            SugarCard(
+              onTap: () async {
+                final PurchaseService purchases = services.purchases;
+                await purchases.restore();
+                final PurchaseNotice? notice = purchases.notice.value;
+                purchases.notice.value = null;
+                if (notice != null && context.mounted) {
+                  showPurchaseNotice(context, notice);
+                }
+              },
+              child: Row(
+                children: <Widget>[
+                  const Icon(Icons.restore_rounded, color: SugarColors.sky),
+                  const SizedBox(width: 10),
+                  Expanded(child: Text(s.restorePurchases, style: label)),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
