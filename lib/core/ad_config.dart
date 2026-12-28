@@ -37,6 +37,14 @@ abstract final class AdConfig {
       ? _pick(_iosRewarded, testIosRewarded)
       : _pick(_androidRewarded, testAndroidRewarded);
 
+  /// False in a release build whose production units for this platform are
+  /// still missing: then the game shows no ads at all, never test ads.
+  static bool get ready =>
+      !_useRealUnits ||
+      (_ios
+          ? _iosInterstitial.isNotEmpty && _iosRewarded.isNotEmpty
+          : _androidInterstitial.isNotEmpty && _androidRewarded.isNotEmpty);
+
   /// True in debug and profile, or when a production id is still missing.
   static bool get usingTestUnits =>
       !_useRealUnits ||
