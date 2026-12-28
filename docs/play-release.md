@@ -86,7 +86,7 @@ Create the app with package name `com.sugarloopapp.game` if it does not exist ye
 
 Paste the privacy policy URL. Supply does not send it:
 
-`https://sugarloop-app-5wa.pages.dev/privacy/`
+`https://adripardo.github.io/sugarloop/privacy/`
 
 ## Listing text
 

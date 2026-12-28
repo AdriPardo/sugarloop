@@ -71,7 +71,7 @@ Pendiente:
 
 1. **RGPD (Reglamento europeo)**: crea un mensaje, añade las dos apps, idiomas
    español e inglés, enlace a la política:
-   <https://sugarloop-app-5wa.pages.dev/privacy/> y publícalo.
+   <https://adripardo.github.io/sugarloop/privacy/> y publícalo.
 2. **Mensaje de explicación de IDFA (iOS)**: créalo y publícalo. Es la pantalla
    que Google enseña antes del aviso de Apple; mejora el porcentaje de "Permitir".
    Si no lo creas, el juego lanza igualmente el aviso de Apple.
@@ -80,8 +80,7 @@ Pendiente:
 
 AdMob te da una línea tipo
 `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`. Súbela como
-`https://sugarloop-app-5wa.pages.dev/app-ads.txt` (la web de desarrollador de las
-fichas de las tiendas). Sin ese archivo AdMob reduce los anuncios que sirve.
+`https://adripardo.github.io/app-ads.txt` (AdMob lo busca en la raíz del dominio de la web de desarrollador; ver la lista de pasos)
 
 ## 5. App Store Connect
 

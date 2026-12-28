@@ -9,9 +9,12 @@ class PlayfieldLayout {
   PlayfieldLayout(double rawWidth, double rawHeight, {this.jarHeight = 1.45})
     : width = rawWidth.isFinite && rawWidth > 0 ? rawWidth : 1,
       height = rawHeight.isFinite && rawHeight > 0 ? rawHeight : 1 {
-    final double topBand = 0.16;
+    const double topBand = 0.16;
+    // Room at the top for the notices and banners of the gameplay screen,
+    // so they never cover the hand or the top of the jar.
+    const double noticeBand = 96;
     final double byWidth = width * 0.9;
-    final double byHeight = (height - 20) / (jarHeight + topBand);
+    final double byHeight = (height - 14 - noticeBand) / (jarHeight + topBand);
     unit = math.max(1, math.min(byWidth, byHeight));
     jarLeft = (width - unit) / 2;
     jarTop = height - 14 - unit * jarHeight;

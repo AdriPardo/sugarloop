@@ -794,8 +794,9 @@ class _GameplayScreenState extends State<GameplayScreen>
                           Positioned.fill(
                             child: IgnorePointer(
                               child: Align(
-                                // High over the jar, so the pile stays in sight.
-                                alignment: const Alignment(0, -0.55),
+                                // Mid-jar: the hand and the next sweet stay in
+                                // sight while you aim.
+                                alignment: const Alignment(0, -0.12),
                                 child: _SplashView(
                                   key: ValueKey<int>(_splashSerial),
                                   splash: _splash!,

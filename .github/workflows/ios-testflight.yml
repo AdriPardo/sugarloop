@@ -14,7 +14,30 @@ permissions:
   contents: read
 
 jobs:
+  gate:
+    name: Check release secrets
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - id: check
+        env:
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_API_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY }}
+          IOS_DISTRIBUTION_P12: ${{ secrets.IOS_DISTRIBUTION_P12 }}
+          IOS_DISTRIBUTION_P12_PASSWORD: ${{ secrets.IOS_DISTRIBUTION_P12_PASSWORD }}
+        run: |
+          if [ -n "$APP_STORE_CONNECT_KEY_ID" ] && [ -n "$APP_STORE_CONNECT_ISSUER_ID" ] && [ -n "$APP_STORE_CONNECT_API_KEY" ] && [ -n "$IOS_DISTRIBUTION_P12" ] && [ -n "$IOS_DISTRIBUTION_P12_PASSWORD" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::TestFlight upload skipped: release secrets are not set yet. Run it by hand once they are."
+          fi
+
   testflight:
+    needs: gate
+    if: needs.gate.outputs.ready == 'true' || github.event_name == 'workflow_dispatch'
     name: Build and upload
     runs-on: macos-latest
     timeout-minutes: 90

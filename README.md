@@ -48,7 +48,7 @@ Connect a phone or start an emulator, then:
 flutter run
 ```
 
-The app is portrait only. The iOS target is iPhone and iPad (portrait, full screen). Android `applicationId` and the iOS bundle id are `com.sugarloopapp.game`. The company name is Sugarloop. The version is `1.0.5` (`1.0.5+1` in `pubspec.yaml`).
+The app is portrait only. The iOS target is iPhone and iPad (portrait, full screen). Android `applicationId` and the iOS bundle id are `com.sugarloopapp.game`. The company name is Sugarloop. The version is `1.0.0` (`1.0.0+1` in `pubspec.yaml`).
 
 Desktop, web, and a checked-in Flutter SDK are out of scope. Generate those platforms later only if a decision says so.
 
