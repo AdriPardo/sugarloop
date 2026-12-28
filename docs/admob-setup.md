@@ -1,31 +1,17 @@
 # Anuncios con AdMob: qué hay que crear
 
-Hasta que existan las apps de Sugarloop en AdMob, el repositorio usa los
-**IDs de prueba de Google**:
+Los IDs reales de AdMob ya están configurados (cuenta
+`ca-app-pub-1413290666024098`). En las builds de **release** el juego carga
+esos bloques. En **debug** y **profile** sigue usando los IDs de prueba de
+Google, para que el desarrollo no sirva anuncios reales.
 
-- App iOS (`GADApplicationIdentifier` en `ios/Runner/Info.plist`):
-  `ca-app-pub-3940256099942544~1458002511`
-- App Android (`APPLICATION_ID` en `AndroidManifest.xml`):
-  `ca-app-pub-3940256099942544~3347511713`
-- Bloques de prueba en `lib/core/ad_config.dart`.
+Las apps de AdMob **aún no están vinculadas** a las fichas de las tiendas.
+Cuando SUGARLOOP esté publicado, vincúlalas en AdMob para que termine la revisión
+de AdMob. Antes de probar una build de release en un dispositivo, regístralo
+como dispositivo de prueba (AdMob → Configuración → Dispositivos de prueba).
 
-En **debug** y **profile** el juego siempre carga esos bloques de prueba.
-En **release**, si los bloques de producción de esa plataforma siguen vacíos,
-`AdConfig.ready` es falso y el juego **no muestra anuncios** (nunca anuncios
-de prueba en una build de tienda).
-
-No copies IDs de otra app. Crea las dos apps de Sugarloop en AdMob y pega
-aquí solo los IDs que te dé la consola.
-
-La cuenta de AdMob del desarrollador ya publica esta línea en
-`docs/app-ads.txt`:
-
-```text
-google.com, pub-1413290666024098, DIRECT, f08c47fec0942fa0
-```
-
-Esa línea identifica al editor, no a una app concreta. Súbela a la raíz del
-sitio de desarrollador de las fichas.
+Queda por hacer lo de abajo antes de publicar con anuncios de verdad: vincular
+las apps, mensajes de privacidad, `app-ads.txt` y las etiquetas de las tiendas.
 
 ## Qué hace el juego
 
@@ -56,23 +42,31 @@ exige poder cambiar el consentimiento (EEE).
 
 ## 1. Cuenta y apps en AdMob
 
-Pendiente, en la cuenta de AdMob:
+La cuenta y las dos apps (iOS y Android), con sus bloques intersticial y de
+recompensa, ya están creadas. IDs en el código:
 
-1. Crear la app **iOS** con bundle id `com.sugarloopapp.game`. Copiar el
-   identificador de aplicación (`ca-app-pub-…~…`) en
-   `ios/Runner/Info.plist` → `GADApplicationIdentifier`.
-2. Crear la app **Android** con package `com.sugarloopapp.game`. Copiar el
-   identificador en `AndroidManifest.xml` →
-   `com.google.android.gms.ads.APPLICATION_ID`.
-3. Crear un bloque intersticial y uno de recompensa en cada app. Pegar los
-   cuatro IDs en `lib/core/ad_config.dart` (`_iosInterstitial`,
-   `_iosRewarded`, `_androidInterstitial`, `_androidRewarded`).
-4. Completar los datos de pago y fiscales en AdMob (sin eso no cobras).
-5. **Vincular cada app a su ficha** de App Store / Play cuando estén
+- App iOS (`GADApplicationIdentifier` en `ios/Runner/Info.plist`):
+  `ca-app-pub-1413290666024098~9962513557`
+- App Android (`APPLICATION_ID` en `AndroidManifest.xml`):
+  `ca-app-pub-1413290666024098~5306129427`
+- Bloques (solo en release), en `lib/core/ad_config.dart`:
+  intersticial iOS `sugarloop_ios_interstitial`
+  `ca-app-pub-1413290666024098/1233976293`,
+  recompensa iOS `sugarloop_ios_rewarded`
+  `ca-app-pub-1413290666024098/2550927397`,
+  intersticial Android `sugarloop_android_interstitial`
+  `ca-app-pub-1413290666024098/5859140686`,
+  recompensa Android `sugarloop_android_rewarded`
+  `ca-app-pub-1413290666024098/8924764052`.
+
+Pendiente:
+
+1. Completar los datos de pago y fiscales en AdMob (sin eso no cobras).
+2. **Vincular cada app a su ficha** de App Store / Play cuando estén
    publicadas, para que termine la revisión de AdMob.
-6. (Opcional) Vincular AdMob al proyecto de Firebase de Sugarloop, cuando
-   exista, para ver ingresos junto a la analítica.
-7. Antes de probar una release en un dispositivo, añádelo en
+3. (Opcional) **Vincular a Firebase** el proyecto `sugarloop-game`, para ver
+   ingresos junto a la analítica.
+4. Antes de probar una release en un dispositivo, añádelo en
    AdMob → Configuración → **Dispositivos de prueba**. No pulses tus propios
    anuncios en un móvil que no esté registrado.
 
@@ -80,7 +74,7 @@ Pendiente, en la cuenta de AdMob:
 
 1. **RGPD (Reglamento europeo)**: crea un mensaje, añade las dos apps, idiomas
    español e inglés, enlace a la política:
-   <https://adripardo.github.io/sugarloop/privacy/> y publícalo.
+   <https://sugarloop-game.pages.dev/privacy/> y publícalo.
 2. **Mensaje de explicación de IDFA (iOS)**: créalo y publícalo. Es la pantalla
    que Google enseña antes del aviso de Apple; mejora el porcentaje de "Permitir".
    Si no lo creas, el juego lanza igualmente el aviso de Apple.
@@ -88,11 +82,14 @@ Pendiente, en la cuenta de AdMob:
 ## 4. app-ads.txt
 
 AdMob busca `app-ads.txt` en la raíz del dominio de la web de desarrollador
-de las fichas. El archivo del repo es `docs/app-ads.txt`. Cuando GitHub Pages
-publique `docs/` en `https://adripardo.github.io/sugarloop/`, debe quedar en
-`https://adripardo.github.io/sugarloop/app-ads.txt`. Si la web de
-desarrollador es otro dominio, copia el mismo archivo a la raíz de ese
-dominio.
+de las fichas. El archivo del repo es `docs/app-ads.txt`:
+
+```text
+google.com, pub-1413290666024098, DIRECT, f08c47fec0942fa0
+```
+
+Con Cloudflare Pages en `https://sugarloop-game.pages.dev/`, debe quedar en
+`https://sugarloop-game.pages.dev/app-ads.txt`.
 
 ## 5. App Store Connect
 
@@ -116,9 +113,8 @@ dominio.
 
 ## 7. Comprobar antes de publicar
 
-- En una build de **release** con los IDs reales, `AdConfig.usingTestUnits`
-  es false en las dos plataformas (en debug y profile sigue en true, a
-  propósito). Sin IDs reales, la release no muestra anuncios.
+- En una build de **release**, `AdConfig.usingTestUnits` es false en las dos
+  plataformas (en debug y profile sigue en true, a propósito).
 - En TestFlight / prueba interna: perder una partida debe ofrecer "¿Una vida
   más?" y, al cabo de unas rondas, salir un intersticial al pulsar "Otra vez".
   Usa un dispositivo de prueba mientras AdMob no haya terminado de revisar las

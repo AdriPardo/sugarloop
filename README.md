@@ -16,7 +16,7 @@ It shares the style and the product decisions of Tangle: difficulties arrive one
 
 ## Before release
 
-Ids: bundle/application id `com.sugarloopapp.game`; product ids `com.sugarloopapp.game.<id>` (see `lib/services/catalog.dart`). Firebase keys in `lib/core/firebase_config.dart` are empty, so online and analytics stay off until a Firebase project exists. Ads use Google test ids until real units go in `lib/core/ad_config.dart` and the app ids in `Info.plist` / `AndroidManifest.xml`. The setup guides in `docs/` still apply step by step. The privacy/support URLs in `fastlane/metadata` and `docs/` must point to a site you host.
+Ids: bundle/application id `com.sugarloopapp.game`; product ids `com.sugarloopapp.game.<id>` (see `lib/services/catalog.dart`). Firebase keys in `lib/core/firebase_config.dart` name project `sugarloop-game`. Ads use the Sugarloop AdMob units in release, and Google test ids in debug and profile. Privacy, support and delete-account pages live at `https://sugarloop-game.pages.dev`.
 
 The version is `1.0.0` (`1.0.0+1` in `pubspec.yaml`).
 

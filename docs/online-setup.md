@@ -4,9 +4,10 @@ El juego ya trae el código. Hasta que hagas estos pasos, la pantalla
 «Ligas y ranking» muestra «Los rankings necesitan conexión» y Ajustes no
 ofrece iniciar sesión. Nada se rompe: se sigue jugando igual.
 
-Proyecto: créalo en Firebase (el mismo de la analítica). Hasta que existan
-las claves en `lib/core/firebase_config.dart`, ligas, ranking e inicio de
-sesión permanecen apagados. No inventes el id del proyecto ni las claves.
+Proyecto: `sugarloop-game` (el mismo de la analítica). Las claves de las
+apps iOS y Android ya están en `lib/core/firebase_config.dart`. El inicio
+de sesión con Google o Apple sigue apagado hasta que existan los client ids
+y `appleSignInReady`.
 
 ## Qué hay
 
@@ -145,7 +146,7 @@ Desde un ordenador con Node 22:
 cd backend
 npm --prefix functions ci
 npx firebase-tools login
-npx firebase-tools deploy --only functions,firestore --project YOUR_FIREBASE_PROJECT_ID
+npx firebase-tools deploy --only functions,firestore --project sugarloop-game
 ```
 
 La primera vez tarda unos minutos y puede pedir que actives APIs (Cloud

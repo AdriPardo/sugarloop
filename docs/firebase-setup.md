@@ -8,17 +8,14 @@ when `lib/core/firebase_config.dart` has the keys for the platform **and** the
 player taps "Yes, share" on the first-launch card (or turns on the switch in
 Settings). Before that, nothing leaves the device.
 
-## 1. Create the project (about 10 minutes)
+## 1. Project
 
-1. Go to <https://console.firebase.google.com> and click **Create a project**.
-   Name it `Sugarloop`. When it asks about Google Analytics, keep it **on** and
-   pick or create an Analytics account. Choose your country for data sharing.
-2. In the project, click **Add app → iOS**. Bundle ID: `com.sugarloopapp.game`.
-   Download `GoogleService-Info.plist`. Skip the SDK and code steps.
-3. Click **Add app → Android**. Package name: `com.sugarloopapp.game`.
-   Download `google-services.json`. Skip the SDK and code steps.
-4. Optional but recommended: **Project settings → Integrations → Google
-   Analytics → Data retention**: 2 months, and turn off Google signals.
+The Firebase project is `sugarloop-game` (project number `1043884289192`).
+The iOS and Android apps use bundle/package `com.sugarloopapp.game`.
+The storage bucket is `sugarloop-game.firebasestorage.app`.
+
+Optional but recommended: **Project settings → Integrations → Google
+Analytics → Data retention**: 2 months, and turn off Google signals.
 
 ## 2. Add the keys
 
@@ -55,10 +52,10 @@ Fastfile). AdMob still uses the advertising id; analytics does not collect it.
 
 ## Android native file
 
-`android/app/google-services.json` is not in the repository. Fill
-`lib/core/firebase_config.dart` from that file after the Firebase project
-exists. Until those keys are filled, the game does not start Firebase. A
-release build does not need the native file once the Dart options are set.
+`android/app/google-services.json` is not in the repository.
+`lib/core/firebase_config.dart` already names the Android app in project
+`sugarloop-game`, and the game calls `Firebase.initializeApp` with those
+options, so a release build does not need the native file.
 
 The Google services Gradle plugin is applied only when
 `android/app/google-services.json` is present. To use that file in CI, set

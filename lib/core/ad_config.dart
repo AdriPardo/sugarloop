@@ -10,10 +10,13 @@ import 'package:flutter/foundation.dart';
 /// docs/admob-setup.md.
 abstract final class AdConfig {
   // Production ad units. Used only in release builds.
-  static const String _androidInterstitial = '';
-  static const String _androidRewarded = '';
-  static const String _iosInterstitial = '';
-  static const String _iosRewarded = '';
+  static const String _androidInterstitial =
+      'ca-app-pub-1413290666024098/5859140686';
+  static const String _androidRewarded =
+      'ca-app-pub-1413290666024098/8924764052';
+  static const String _iosInterstitial =
+      'ca-app-pub-1413290666024098/1233976293';
+  static const String _iosRewarded = 'ca-app-pub-1413290666024098/2550927397';
 
   // Google's public test units. Safe to load as often as you like.
   static const String testAndroidInterstitial =

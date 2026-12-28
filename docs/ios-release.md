@@ -116,10 +116,11 @@ The store name is not the bare word Sugarloop. The name on the home screen stays
 
 The six shots are the menu, a merge in the jar, a novelty banner, achievements, the coin shop, and daily plus weekly missions. None of them show an ad or a real-money purchase. The es-ES set uses the Spanish UI. The en-US set uses the English UI. Apple scales a 6.9-inch set to the smaller iPhone sizes, so there is no separate 6.5-inch set. The app runs on iPad too, so App Store Connect also needs the 13-inch iPad set; it is captured on a 1032×1376 iPad screen, where `TabletFrame` scales the phone layouts up.
 
-Privacy, support and data deletion are served by GitHub Pages from `docs/` on `master` (`https://adripardo.github.io/sugarloop/`).
+Privacy, support and data deletion are served by Cloudflare Pages from `docs/` (`https://sugarloop-game.pages.dev/`).
 
-- Privacy: `https://adripardo.github.io/sugarloop/privacy/`
-- Support: `https://adripardo.github.io/sugarloop/support/`
+- Privacy: `https://sugarloop-game.pages.dev/privacy/`
+- Support: `https://sugarloop-game.pages.dev/support/`
+- Delete account: `https://sugarloop-game.pages.dev/delete-account/`
 
 Those URLs are in `privacy_url.txt` and `support_url.txt` for `es-ES` and `en-US`. There is no marketing URL. The upload lane still requires the workflow inputs and rejects a placeholder host. Pass the same two URLs when you start **iOS metadata**.
 
@@ -153,8 +154,8 @@ Inputs:
 
 Inputs are prefilled, so Run workflow is enough:
 
-- `privacy_policy_url` — `https://adripardo.github.io/sugarloop/privacy/`
-- `support_url` — `https://adripardo.github.io/sugarloop/support/`
+- `privacy_policy_url` — `https://sugarloop-game.pages.dev/privacy/`
+- `support_url` — `https://sugarloop-game.pages.dev/support/`
 
 Same three API secrets as TestFlight. The key still needs the **Admin** role.
 
@@ -182,7 +183,7 @@ Already done in the project:
 
 Still yours:
 
-1. Enable GitHub Pages from `docs/` on `master`, then run **iOS metadata** with the live privacy and support URLs above.
+1. Confirm Cloudflare Pages is serving `docs/` at `https://sugarloop-game.pages.dev/`, then run **iOS metadata** with the live privacy and support URLs above.
 2. In App Store Connect, set the price to Free and choose the countries. The metadata lane does not send a price or a territory list. Confirm the Paid Applications agreement is active.
 3. When you are ready to submit for review, check the content-rights box (the icon and the tones in this repo are the ones shipped), enter the review contact, paste the notes above, and submit from App Store Connect. Neither workflow submits for you.
 4. Bump `pubspec.yaml` when the version customers see should change (`1.0.0+1` → `1.1.0+1`). The `+` number is not the TestFlight build number; CI replaces the build number.  `ios/fastlane/Fastfile` reads the marketing version from it.

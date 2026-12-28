@@ -11,7 +11,7 @@ The Android application id is `com.sugarloopapp.game`, the same as the iOS bundl
 | `ANDROID_KEY_ALIAS` | Key alias. The bootstrap uses `upload`. |
 | `ANDROID_KEY_PASSWORD` | Password of that key. |
 | `PLAY_SERVICE_ACCOUNT_JSON` | Play Console service-account JSON. Optional. When it is missing, the workflow keeps the `.aab` as an artifact and does not call Play. |
-| `GOOGLE_SERVICES_JSON` | Optional base64 of `google-services.json`. Fill `lib/core/firebase_config.dart` from that file after the Firebase project exists. The native file is only applied when it is present. |
+| `GOOGLE_SERVICES_JSON` | Optional base64 of `google-services.json`. The Dart Firebase options in `lib/core/firebase_config.dart` already name the Android app in project `sugarloop-game`. The native file is only applied when it is present. |
 | `ANDROID_BOOTSTRAP_PASSWORD` | Only for the keystore bootstrap, when `SECRETS_ADMIN_TOKEN` is not set. A password you invent. It decrypts the artifact. |
 | `SECRETS_ADMIN_TOKEN` | Optional token that can write Actions secrets. When it is set, the bootstrap writes the four `ANDROID_*` secrets and uploads nothing. |
 
@@ -86,7 +86,7 @@ Create the app with package name `com.sugarloopapp.game` if it does not exist ye
 
 Paste the privacy policy URL. Supply does not send it:
 
-`https://adripardo.github.io/sugarloop/privacy/`
+`https://sugarloop-game.pages.dev/privacy/`
 
 ## Listing text
 
