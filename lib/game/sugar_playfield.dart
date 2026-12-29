@@ -2,10 +2,8 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flame/components.dart';
-import 'package:flame/events.dart';
 import 'package:flame/game.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/widgets.dart';
 
 import 'package:sugarloop/game/candy_art.dart';
 import 'package:sugarloop/game/playfield_layout.dart';
@@ -45,6 +43,29 @@ class PlayfieldLabels {
   final String next;
 }
 
+/// Routes the finger to [game]: raw pointer events, so no gesture
+/// recognizer can swallow a drag or lose the release. Wrap the GameWidget.
+class PlayfieldTouch extends StatelessWidget {
+  const PlayfieldTouch({required this.game, required this.child, super.key});
+
+  final SugarPlayfield game;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Listener(
+      behavior: HitTestBehavior.opaque,
+      onPointerDown: (PointerDownEvent e) =>
+          game.pointerDown(e.pointer, e.localPosition.dx),
+      onPointerMove: (PointerMoveEvent e) =>
+          game.pointerMove(e.pointer, e.localPosition.dx),
+      onPointerUp: (PointerUpEvent e) => game.pointerUp(e.pointer),
+      onPointerCancel: (PointerCancelEvent e) => game.pointerCancel(e.pointer),
+      child: child,
+    );
+  }
+}
+
 /// Flame playfield for one round: the jar, the sweets, and the hand.
 ///
 /// Drag anywhere to aim, lift to drop. A tap drops right where it lands.
@@ -81,6 +102,10 @@ class SugarPlayfield extends FlameGame {
   double _shake = 0;
   double _spillUntil = 0;
   int? _pointer;
+
+  /// The finger lifted while the hand was still cooling down: drop as soon
+  /// as it can, so no release is ever lost.
+  bool _pendingDrop = false;
   final Map<int, double> _bornAt = <int, double>{};
 
   double get clock => _clock;
@@ -126,7 +151,6 @@ class SugarPlayfield extends FlameGame {
     world.add(_Sweets());
     world.add(_JarFront());
     world.add(_Hand());
-    world.add(_TouchLayer());
     round.begin();
     for (final Sweet s in round.sweets) {
       _bornAt[s.id] = -10;
@@ -138,9 +162,6 @@ class SugarPlayfield extends FlameGame {
   void onGameResize(Vector2 size) {
     super.onGameResize(size);
     _layout = null;
-    for (final _TouchLayer t in world.children.whereType<_TouchLayer>()) {
-      t.size.setValues(size.x, size.y);
-    }
   }
 
   @override
@@ -150,6 +171,10 @@ class SugarPlayfield extends FlameGame {
       return;
     }
     final double step = dt > _maxFrameStep ? _maxFrameStep : dt;
+    if (_pendingDrop && _pointer == null && round.canDrop) {
+      _pendingDrop = false;
+      dropNow();
+    }
     if (step > 0) {
       _clock += step;
       if (_shake > 0) {
@@ -198,6 +223,7 @@ class SugarPlayfield extends FlameGame {
       return;
     }
     _pointer = id;
+    _pendingDrop = false;
     aimScreen(x);
   }
 
@@ -212,7 +238,9 @@ class SugarPlayfield extends FlameGame {
       return;
     }
     _pointer = null;
-    dropNow();
+    if (!dropNow() && round.isPlaying) {
+      _pendingDrop = true;
+    }
   }
 
   void pointerCancel(int id) {
@@ -225,6 +253,7 @@ class SugarPlayfield extends FlameGame {
   bool pauseRound() {
     final bool paused = round.pause();
     _pointer = null;
+    _pendingDrop = false;
     if (paused) {
       _publish();
     }
@@ -429,57 +458,6 @@ double _easeOutBack(double t) {
 mixin _Transient on Component {}
 
 /// Catches the finger anywhere on the playfield.
-class _TouchLayer extends PositionComponent
-    with DragCallbacks, TapCallbacks, HasGameReference<SugarPlayfield> {
-  _TouchLayer() : super(priority: 50);
-
-  @override
-  Future<void> onLoad() async {
-    size.setValues(game.canvasSize.x, game.canvasSize.y);
-  }
-
-  @override
-  bool containsLocalPoint(Vector2 point) => true;
-
-  @override
-  void onTapDown(TapDownEvent event) {
-    game.pointerDown(event.pointerId, event.canvasPosition.x);
-  }
-
-  @override
-  void onTapUp(TapUpEvent event) {
-    game.pointerUp(event.pointerId);
-  }
-
-  @override
-  void onTapCancel(TapCancelEvent event) {
-    // A drag starting turns the tap into a drag; keep the pointer.
-  }
-
-  @override
-  void onDragStart(DragStartEvent event) {
-    super.onDragStart(event);
-    game.pointerDown(event.pointerId, event.canvasPosition.x);
-  }
-
-  @override
-  void onDragUpdate(DragUpdateEvent event) {
-    game.pointerMove(event.pointerId, event.canvasEndPosition.x);
-  }
-
-  @override
-  void onDragEnd(DragEndEvent event) {
-    super.onDragEnd(event);
-    game.pointerUp(event.pointerId);
-  }
-
-  @override
-  void onDragCancel(DragCancelEvent event) {
-    super.onDragCancel(event);
-    game.pointerCancel(event.pointerId);
-  }
-}
-
 /// Field gradient, sugar-rush glow, and the red edge flash after a spill.
 class _Backdrop extends Component with HasGameReference<SugarPlayfield> {
   _Backdrop() : super(priority: -1);
