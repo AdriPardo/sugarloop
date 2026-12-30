@@ -785,9 +785,12 @@ class _GameplayScreenState extends State<GameplayScreen>
                     child: Stack(
                       children: <Widget>[
                         Positioned.fill(
-                          child: GameWidget<SugarPlayfield>(
+                          child: PlayfieldTouch(
                             game: game,
-                            autofocus: false,
+                            child: GameWidget<SugarPlayfield>(
+                              game: game,
+                              autofocus: false,
+                            ),
                           ),
                         ),
                         if (_splash != null)
