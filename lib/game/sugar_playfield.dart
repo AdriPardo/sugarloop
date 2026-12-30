@@ -171,7 +171,9 @@ class SugarPlayfield extends FlameGame {
       return;
     }
     final double step = dt > _maxFrameStep ? _maxFrameStep : dt;
-    if (_pendingDrop && _pointer == null && round.canDrop) {
+    if (!round.isPlaying) {
+      _pendingDrop = false;
+    } else if (_pendingDrop && _pointer == null && round.canDrop) {
       _pendingDrop = false;
       dropNow();
     }
@@ -279,6 +281,7 @@ class SugarPlayfield extends FlameGame {
   void restart({PaceConfig? pace}) {
     round.restart(pace: pace);
     _pointer = null;
+    _pendingDrop = false;
     _shake = 0;
     _spillUntil = 0;
     _bornAt.clear();

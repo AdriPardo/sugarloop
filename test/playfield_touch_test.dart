@@ -91,4 +91,35 @@ void main() {
     expect(round.drops, 1);
     expect(round.sweets.last.x, closeTo(0.4, 0.01));
   });
+
+  testWidgets('a pending drop does not carry into a new round', (
+    WidgetTester tester,
+  ) async {
+    final PlayfieldLayout l = await setUpField(tester);
+    await drag(tester, l, 0.3, 0.6);
+    // Lift during cooldown: the drop is kept for this round.
+    await drag(tester, l, 0.6, 0.35);
+    expect(round.drops, 1);
+    game.restart();
+    await frames(tester, 40);
+    expect(round.drops, 0);
+    expect(round.sweets, isEmpty);
+  });
+
+  testWidgets('a pending drop does not fire after game over or continue', (
+    WidgetTester tester,
+  ) async {
+    final PlayfieldLayout l = await setUpField(tester);
+    await drag(tester, l, 0.3, 0.6);
+    await drag(tester, l, 0.6, 0.35);
+    expect(round.drops, 1);
+    round.endNow();
+    await frames(tester, 40);
+    expect(round.drops, 1);
+    expect(round.continueOnce(), isTrue);
+    // Continue starts with a 0.6 s cooldown; a leftover pending drop
+    // would fire as soon as that ends.
+    await frames(tester, 50);
+    expect(round.drops, 1);
+  });
 }
